@@ -31,11 +31,20 @@
     "screenshots.json",
     "README.md",
     "README.zh-CN.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/.env",
+    "!**/.env.*",
+    "!**/*.{pem,key,p12,pfx,keystore,jks}",
+    "!**/{id_rsa,id_dsa,id_ecdsa,id_ed25519}",
+    "!**/{.npmrc,.pypirc,.netrc,_netrc}",
+    "!**/{credentials,service-account*}.json",
+    "!**/*.{bak,asar,tgz,log}"
   ],
   "scripts": {
     "embed-prompt": "node scripts/embed-default-prompt.mjs",
-    "build:client": "node scripts/build-client.mjs"
+    "build:client": "node scripts/build-client.mjs",
+    "verify:patches": "node verify-patches.mjs",
+    "test": "node verify-patches.mjs && node test/regression.mjs"
   },
   "license": "MIT",
   "keywords": [
