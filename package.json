@@ -44,7 +44,7 @@
     "embed-prompt": "node scripts/embed-default-prompt.mjs",
     "build:client": "node scripts/build-client.mjs",
     "verify:patches": "node verify-patches.mjs",
-    "test": "node verify-patches.mjs && node test/regression.mjs"
+    "test": "node verify-patches.mjs && node test/regression.mjs && node --test test/general-work-prompt.mjs"
   },
   "license": "MIT",
   "keywords": [
