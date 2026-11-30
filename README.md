@@ -416,7 +416,11 @@ The composer **Undo once** and **Undo last round** follow official DSH `session.
 
 If the **same task works in standard but fails in minimal or PTC**, preset `run_code`, sandbox, or plan intercept text is often still uncleared, or built-in minimal is missing `agent-instructions`. Use **1.1.61+**, then **quit the host fully → Apply in Clean → restart → start a new chat**. Switching preset alone does not reload patches in the running process.
 
-### Tasks and acceptance checks in ordinary sessions
+### The built-in prompt and ordinary-session guidance
+
+**The built-in prompt** supplies the plugin's default instructions. When the plugin is enabled, the host reads the active instructions as it assembles each model request. On startup or Apply, the plugin syncs its default to `prompt-inject.md`. A separately saved personal prompt takes precedence. The default's *Everyday deliverables* section asks for the requested artifact first, in the specified format, with evidence for acceptance. For example, a JSON-only request gets just the JSON.
+
+**The ordinary-session guidance** adds task-specific checks when the host assembles a request for an ordinary session. The `capabilityProtocol` switch controls this layer. Drill sessions select their own role guidance.
 
 Ordinary sessions receive this guidance through the existing `capabilityProtocol` option, enabled by default. For a CSV-to-JSON conversion, it asks the model to preserve field names, reconcile row counts and account for discarded records. For a review of supplied code or logs, it asks for a source line or timestamp and distinguishes observations from inferences. When you ask to edit a task brief, the model is prompted to clarify relevant inputs, scope, deliverables and acceptance checks.
 
